@@ -104,8 +104,8 @@ $sql = "SELECT * FROM $tabla ORDER BY $clave DESC";
 if ($tabla === 'Reservas') {
     $destinos = $db->query("SELECT * FROM Destinos ORDER BY nombre")->fetchAll();
     $turistas = $db->query("SELECT * FROM Turistas ORDER BY apellido")->fetchAll();
-    $sql = "SELECT r.reserva_id, d.nombre || ', ' || d.pais AS destino,
-            t.nombre || ' ' || t.apellido AS turista, r.fecha_viaje, d.costo
+    $sql = "SELECT r.reserva_id, CONCAT(d.nombre, ', ', d.pais) AS destino,
+            CONCAT(t.nombre, ' ', t.apellido) AS turista, r.fecha_viaje, d.costo
             FROM Reservas r
             JOIN Destinos d ON d.destino_id = r.destino_id
             JOIN Turistas t ON t.turista_id = r.turista_id
