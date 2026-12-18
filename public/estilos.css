@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f6fa; color: #17324c; font: 16px "Segoe UI", Arial, sans-serif; }
+header { background: #003366; color: white; text-align: center; padding: 24px 0 14px; }
+h1 { margin: 0 0 20px; font-size: 28px; }
+a { color: #035e86; font-weight: 600; }
+nav a { color: white; padding: 10px 2%; text-decoration: none; }
+.activo { border-bottom: 3px solid #57d6c6; }
+main { width: 94%; max-width: 1100px; margin: 32px auto; }
+.registro, section { background: white; border-radius: 10px; border: 1px solid #d9e2ec; }
+.registro { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; padding: 20px; margin-bottom: 24px; }
+label { flex: 1 1 180px; min-width: 0; font-weight: 600; }
+input, select, button { font: inherit; padding: 10px; border-radius: 6px; }
+input, select { width: 100%; margin-top: 6px; border: 1px solid #aabccc; background: white; font-weight: 400; }
+button { background: #066d63; color: white; border: none; cursor: pointer; }
+button:hover { filter: brightness(.85); }
+section { overflow: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 14px; border-bottom: 1px solid #e5edf4; overflow-wrap: anywhere; min-width: 90px; }
+th { background: #173c60; color: white; }
+th:first-child, td:first-child { min-width: 50px; }
+td form { display: flex; gap: 14px; align-items: center; }
+td button, [role=alert] { color: #a02739; background: #fff0f2; padding: 8px; }
