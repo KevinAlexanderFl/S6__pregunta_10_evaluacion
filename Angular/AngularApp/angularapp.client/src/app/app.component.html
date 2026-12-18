@@ -1,0 +1,78 @@
+<header>
+  <h1>Gestión de viajes</h1>
+  <nav>
+    <button *ngFor="let opcion of ['Destinos','Turistas','Reservas']"
+      [class.activo]="tabla === opcion" [disabled]="ocupado" (click)="cambiar(opcion)">{{ opcion }}</button>
+  </nav>
+</header>
+<main>
+  <h2>{{ tabla }}</h2>
+  <p role="alert" *ngIf="mensaje">{{ mensaje }}</p>
+  <p *ngIf="tabla === 'Reservas' && (!destinos.length || !turistas.length) && !ocupado">
+    Para reservar se necesita al menos un destino y un turista.
+  </p>
+  <form class="registro" #formulario="ngForm" ngNativeValidate (ngSubmit)="guardar()">
+    <label *ngIf="tabla !== 'Reservas'">Nombre
+      <input name="nombre" [(ngModel)]="datos.nombre" maxlength="120" required>
+    </label>
+    <ng-container *ngIf="tabla === 'Destinos'">
+      <label>País<input name="pais" [(ngModel)]="datos.pais" maxlength="120" required></label>
+      <label>Descripción<input name="descripcion" [(ngModel)]="datos.descripcion" required></label>
+      <label>Costo (USD)<input type="number" name="costo" [(ngModel)]="datos.costo" min="0" max="999999999.99" step="0.01" required></label>
+    </ng-container>
+    <ng-container *ngIf="tabla === 'Turistas'">
+      <label>Apellido<input name="apellido" [(ngModel)]="datos.apellido" maxlength="120" required></label>
+      <label>Correo<input type="email" name="email" [(ngModel)]="datos.email" maxlength="254" required></label>
+      <label>Teléfono<input type="tel" name="telefono" [(ngModel)]="datos.telefono" maxlength="30" required></label>
+    </ng-container>
+    <ng-container *ngIf="tabla === 'Reservas'">
+      <label>Destino
+        <select name="destinoId" [(ngModel)]="datos.destinoId" required>
+          <option *ngFor="let d of destinos" [ngValue]="d.destinoId">{{ d.nombre }}, {{ d.pais }} · {{ d.costo | currency }}</option>
+        </select>
+      </label>
+      <label>Turista
+        <select name="turistaId" [(ngModel)]="datos.turistaId" required>
+          <option *ngFor="let t of turistas" [ngValue]="t.turistaId">{{ t.nombre }} {{ t.apellido }} · {{ t.email }}</option>
+        </select>
+      </label>
+      <label>Fecha de viaje<input type="date" [min]="hoy" name="fechaViaje" [(ngModel)]="datos.fechaViaje" required></label>
+    </ng-container>
+    <button [disabled]="ocupado || formulario.invalid">{{ id ? 'Actualizar' : 'Guardar' }}</button>
+    <button type="button" class="cancelar" *ngIf="id" (click)="cambiar(tabla)">Cancelar</button>
+  </form>
+  <section>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <ng-container *ngIf="tabla === 'Destinos'"><th>Nombre</th><th>País</th><th>Descripción</th><th>Costo</th></ng-container>
+          <ng-container *ngIf="tabla === 'Turistas'"><th>Nombre</th><th>Apellido</th><th>Correo</th><th>Teléfono</th></ng-container>
+          <ng-container *ngIf="tabla === 'Reservas'"><th>Destino</th><th>Turista</th><th>Fecha de viaje</th><th>Costo</th></ng-container>
+          <th>Opciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let f of filas">
+          <td>{{ f.reservaId || f.destinoId || f.turistaId }}</td>
+          <ng-container *ngIf="tabla === 'Destinos'">
+            <td>{{ f.nombre }}</td><td>{{ f.pais }}</td><td>{{ f.descripcion }}</td><td>{{ f.costo | currency }}</td>
+          </ng-container>
+          <ng-container *ngIf="tabla === 'Turistas'">
+            <td>{{ f.nombre }}</td><td>{{ f.apellido }}</td><td>{{ f.email }}</td><td>{{ f.telefono }}</td>
+          </ng-container>
+          <ng-container *ngIf="tabla === 'Reservas'">
+            <td>{{ destino(f.destinoId)?.nombre }}, {{ destino(f.destinoId)?.pais }}</td>
+            <td>{{ turista(f.turistaId)?.nombre }} {{ turista(f.turistaId)?.apellido }}</td>
+            <td>{{ f.fechaViaje | date:'dd/MM/yyyy' }}</td><td>{{ destino(f.destinoId)?.costo | currency }}</td>
+          </ng-container>
+          <td>
+            <button [disabled]="ocupado" (click)="editar(f)">Editar</button>
+            <button [disabled]="ocupado" (click)="eliminar(f.reservaId || f.destinoId || f.turistaId)">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="!filas.length"><td colspan="6">{{ ocupado ? 'Cargando…' : 'Sin registros' }}</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>

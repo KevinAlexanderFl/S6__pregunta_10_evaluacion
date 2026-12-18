@@ -20,3 +20,7 @@ th { background: #173c60; color: white; }
 th:first-child, td:first-child { min-width: 50px; }
 td form { display: flex; gap: 14px; align-items: center; }
 td button, [role=alert] { color: #a02739; background: #fff0f2; padding: 8px; }
+nav button { background: transparent; border-radius: 0; margin: 0 3px; }
+td button:first-child, .cancelar { background: #e5eff9; color: #003366; }
+td:last-child { white-space: nowrap; }
+button:disabled { opacity: .55; cursor: default; }
